@@ -1,0 +1,3 @@
+Icon artwork: “AirPods”, by Alexander Skowalsky, from The Noun Project.
+Source file supplied by the user: noun_airpods_4706526.svg.
+The installed white PNG is rendered from the supplied vector paths. The attribution text is kept here rather than drawn into the icon. The SVG viewBox was cropped to the artwork; the original path geometry is preserved.

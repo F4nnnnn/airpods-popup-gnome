@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.airpods-popup" path="/org/gnome/shell/extensions/airpods-popup/">
+    <key name="device-address" type="s">
+      <default>'AA:C9:43:F0:19:54'</default>
+      <summary>Bluetooth device address</summary>
+      <description>The Bluetooth MAC address of the earbuds to monitor.</description>
+    </key>
+    <key name="device-name" type="s">
+      <default>''</default>
+      <summary>Custom device name</summary>
+      <description>Optional display name. Leave empty to use the Bluetooth device name.</description>
+    </key>
+    <key name="auto-popup" type="b">
+      <default>true</default>
+      <summary>Show popup automatically</summary>
+      <description>Show the connection card when the earbuds connect or disconnect.</description>
+    </key>
+    <key name="show-battery" type="b">
+      <default>true</default>
+      <summary>Show battery percentage</summary>
+      <description>Show the battery percentage in the panel and popup when BlueZ provides it.</description>
+    </key>
+  </schema>
+</schemalist>

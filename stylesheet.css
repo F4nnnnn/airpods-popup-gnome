@@ -1,0 +1,676 @@
+/* AirPods Popup — local styling only; every selector is extension-scoped. */
+.airpods-panel-box {
+    spacing: 4px;
+}
+
+.airpods-panel-icon-box {
+    spacing: 0;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+}
+
+.airpods-panel-icon {
+    icon-size: 18px;
+    color: rgba(255, 255, 255, 0.98);
+}
+
+.airpods-panel-battery-box {
+    spacing: 2px;
+    padding: 0;
+}
+
+.airpods-panel-battery-icon {
+    icon-size: 11px;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.airpods-panel-label {
+    color: rgba(255, 255, 255, 0.94);
+    font-size: 0.82em;
+    font-weight: 650;
+    font-feature-settings: "tnum";
+}
+
+/* A macOS-inspired Sound panel, scoped to this one popup menu. */
+.airpods-sound-menu .popup-menu-content {
+    background-color: rgba(239, 232, 223, 0.94);
+    color: rgba(37, 34, 32, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 19px;
+    padding: 7px 8px;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.25);
+}
+
+.airpods-sound-menu .popup-menu-item {
+    color: rgba(37, 34, 32, 0.96);
+    border-radius: 10px;
+    min-height: 32px;
+}
+
+.airpods-sound-menu .popup-menu-item:focus,
+.airpods-sound-menu .popup-menu-item:hover {
+    background-color: rgba(65, 116, 189, 0.13);
+}
+
+.airpods-sound-menu .popup-separator-menu-item {
+    background-color: rgba(74, 67, 60, 0.15);
+    margin: 4px 2px;
+}
+
+.airpods-sound-title-row {
+    min-height: 30px;
+    padding: 2px 10px 4px 10px;
+    spacing: 10px;
+}
+
+.airpods-sound-title {
+    color: rgba(35, 32, 30, 0.98);
+    font-size: 1.05em;
+    font-weight: 750;
+}
+
+.airpods-sound-profile {
+    color: rgba(79, 73, 68, 0.70);
+    font-size: 0.9em;
+    font-weight: 650;
+}
+
+.airpods-sound-slider-row {
+    min-height: 36px;
+    padding: 0 10px;
+    spacing: 12px;
+}
+
+.airpods-sound-slider-icon {
+    icon-size: 17px;
+    color: rgba(75, 69, 64, 0.76);
+}
+
+.airpods-sound-slider-icon-end {
+    color: rgba(75, 69, 64, 0.82);
+}
+
+.airpods-sound-slider {
+    min-width: 210px;
+    min-height: 22px;
+    -barlevel-height: 5px;
+    -barlevel-background-color: rgba(111, 103, 95, 0.25);
+    -barlevel-active-background-color: #1684f8;
+    -barlevel-overdrive-color: #1684f8;
+    -barlevel-overdrive-separator-width: 2px;
+    -slider-handle-radius: 8px;
+    color: #ffffff;
+}
+
+.airpods-sound-section-heading-row {
+    min-height: 27px;
+    padding: 3px 10px 1px 10px;
+}
+
+.airpods-sound-section-heading {
+    color: rgba(91, 83, 76, 0.69);
+    font-size: 0.91em;
+    font-weight: 700;
+}
+
+.airpods-output-current-item,
+.airpods-output-device-item {
+    min-height: 47px;
+    padding: 3px 8px;
+    spacing: 10px;
+}
+
+.airpods-output-device-icon {
+    icon-size: 21px;
+    color: rgba(79, 72, 66, 0.72);
+    margin: 0 2px;
+}
+
+.airpods-output-device-label {
+    color: rgba(34, 31, 29, 0.96);
+    font-size: 1em;
+    font-weight: 550;
+}
+
+.airpods-output-device-subtitle {
+    color: rgba(89, 82, 76, 0.68);
+    font-size: 0.82em;
+}
+
+.airpods-output-icon-badge {
+    width: 33px;
+    height: 33px;
+    border-radius: 999px;
+    background-color: #1684f8;
+    margin-right: 1px;
+}
+
+.airpods-output-airpods-icon {
+    icon-size: 22px;
+    color: #ffffff;
+}
+
+.airpods-output-text-box {
+    spacing: 1px;
+}
+
+.airpods-output-battery-box {
+    spacing: 4px;
+    margin-left: 5px;
+}
+
+.airpods-output-battery-icon {
+    icon-size: 15px;
+    color: rgba(87, 80, 74, 0.62);
+}
+
+.airpods-output-battery-label {
+    color: rgba(88, 81, 75, 0.70);
+    font-size: 0.88em;
+    font-feature-settings: "tnum";
+}
+
+.airpods-output-check {
+    icon-size: 15px;
+    color: #1684f8;
+    margin-left: 4px;
+}
+
+/* AIRPODS-MENU-WHITE-TEXT-OVERRIDE-START */
+/* Keep the AirPods Sound menu readable over its dark translucent surface. */
+.airpods-sound-menu .airpods-sound-title,
+.airpods-sound-menu .airpods-sound-profile,
+.airpods-sound-menu .airpods-sound-section-heading,
+.airpods-sound-menu .airpods-output-device-label,
+.airpods-sound-menu .airpods-output-device-subtitle,
+.airpods-sound-menu .airpods-output-battery-label,
+.airpods-sound-menu .popup-menu-item,
+.airpods-sound-menu .popup-menu-item StLabel,
+.airpods-sound-menu .popup-menu-item label {
+    color: #f7f7f7 !important;
+}
+
+.airpods-sound-menu .airpods-sound-title {
+    color: #ffffff !important;
+}
+
+.airpods-sound-menu .airpods-sound-profile,
+.airpods-sound-menu .airpods-sound-section-heading,
+.airpods-sound-menu .airpods-output-device-subtitle,
+.airpods-sound-menu .airpods-output-battery-label {
+    color: rgba(255, 255, 255, 0.76) !important;
+}
+
+.airpods-sound-menu .airpods-output-check {
+    color: #69b2ff !important;
+}
+/* AIRPODS-MENU-WHITE-TEXT-OVERRIDE-END */
+
+/* AIRPODS-AUDIO-ICONS-WHITE-START */
+/* Make both speaker icons and both microphone icons bright white. */
+.airpods-sound-menu .airpods-sound-slider-icon,
+.airpods-sound-menu .airpods-sound-slider-icon-end {
+    color: #ffffff !important;
+    icon-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+/* AIRPODS-AUDIO-ICONS-WHITE-END */
+
+
+/* AIRPODS-POPUP-COMPACT-LAYOUT-START */
+/* Compact connection card: smaller glyph, clean alignment, no duplicate footer. */
+.airpods-popup-card {
+    padding: 14px 18px 14px 18px;
+    spacing: 9px;
+}
+
+.airpods-popup-header {
+    spacing: 11px;
+    min-height: 46px;
+}
+
+.airpods-popup-device-icon {
+    icon-size: 36px;
+    margin-right: 2px;
+}
+
+.airpods-popup-title-box {
+    spacing: 2px;
+}
+
+.airpods-popup-title {
+    font-size: 1.05em;
+    font-weight: 700;
+}
+
+.airpods-popup-subtitle {
+    font-size: 0.84em;
+}
+
+.airpods-popup-status {
+    padding: 4px 7px;
+    font-size: 0.66em;
+}
+
+.airpods-popup-battery-row {
+    spacing: 7px;
+    min-height: 23px;
+    padding-left: 48px;
+}
+
+.airpods-popup-battery-label {
+    font-size: 0.86em;
+}
+
+.airpods-popup-footer {
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+}
+/* AIRPODS-POPUP-COMPACT-LAYOUT-END */
+
+/* AIRPODS-OUTPUT-BATTERY-ICON-WHITE-START */
+/* White battery glyph only in the AirPods Output row. */
+.airpods-sound-menu .airpods-output-battery-icon {
+    color: #ffffff !important;
+    icon-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+/* AIRPODS-OUTPUT-BATTERY-ICON-WHITE-END */
+
+
+/* AIRPODS-CUSTOM-DIVIDER-START */
+/* The separator row itself is fully transparent; only its 1px line is visible. */
+.airpods-sound-menu .popup-menu-item.airpods-sound-divider-item,
+.airpods-sound-menu .airpods-sound-divider-item {
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 15px !important;
+    height: 15px !important;
+    spacing: 0 !important;
+}
+
+.airpods-sound-menu .airpods-sound-divider-line {
+    background-color: rgba(255, 255, 255, 0.25) !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 10px !important;
+    min-height: 1px !important;
+    height: 1px !important;
+}
+/* AIRPODS-CUSTOM-DIVIDER-END */
+
+
+/* AIRPODS-OUTPUT-BATTERY-BELOW-NAME-START */
+/* Output row: AirPods name first, live battery icon + percentage underneath. */
+.airpods-sound-menu .airpods-output-device-item {
+    min-height: 58px;
+    padding: 4px 8px;
+    spacing: 10px;
+}
+
+.airpods-sound-menu .airpods-output-text-box {
+    spacing: 2px;
+}
+
+.airpods-sound-menu .airpods-output-device-subtitle {
+    height: 0;
+    padding: 0;
+    margin: 0;
+    color: transparent;
+}
+
+.airpods-sound-menu .airpods-output-battery-box {
+    spacing: 4px;
+    margin-left: 0;
+    padding: 0;
+}
+
+.airpods-sound-menu .airpods-output-battery-icon {
+    icon-size: 13px;
+    color: #ffffff !important;
+}
+
+.airpods-sound-menu .airpods-output-battery-label {
+    color: rgba(255, 255, 255, 0.78) !important;
+    font-size: 0.86em;
+    font-feature-settings: "tnum";
+}
+/* AIRPODS-OUTPUT-BATTERY-BELOW-NAME-END */
+
+
+
+
+
+/* AIRPODS-REFERENCE-LAYOUT-START */
+/* Sound title: Stereo label and small music badge on the far right. */
+.airpods-sound-menu .airpods-sound-title-row {
+    min-height: 32px;
+    padding: 2px 10px 5px 10px;
+    spacing: 8px;
+}
+.airpods-sound-menu .airpods-sound-title {
+    font-size: 1.08em;
+    font-weight: 750;
+}
+.airpods-sound-menu .airpods-sound-profile {
+    margin-left: auto;
+    font-size: 1.02em;
+    font-weight: 700;
+}
+.airpods-sound-menu .airpods-sound-music-badge {
+    min-width: 18px;
+    min-height: 18px;
+    border-radius: 4px;
+    padding: 0 2px;
+    background-color: #f02f58;
+    color: #ffffff;
+    text-align: center;
+    font-size: 0.96em;
+    font-weight: 800;
+}
+
+/* Output: speaker row followed by AirPods name and its battery line. */
+.airpods-sound-menu .airpods-output-current-item {
+    min-height: 42px;
+    padding: 2px 10px;
+    spacing: 12px;
+}
+.airpods-sound-menu .airpods-output-device-item {
+    min-height: 58px;
+    padding: 3px 8px;
+    spacing: 10px;
+}
+.airpods-sound-menu .airpods-output-text-box {
+    spacing: 2px;
+}
+.airpods-sound-menu .airpods-output-battery-box {
+    spacing: 4px;
+    margin-left: 0;
+    padding: 0;
+}
+.airpods-sound-menu .airpods-output-battery-icon {
+    icon-size: 13px;
+    color: #ffffff !important;
+}
+.airpods-sound-menu .airpods-output-battery-label {
+    color: rgba(255, 255, 255, 0.82) !important;
+    font-size: 0.84em;
+    font-feature-settings: "tnum";
+}
+.airpods-sound-menu .airpods-output-check {
+    icon-size: 14px;
+    color: rgba(255, 255, 255, 0.58) !important;
+}
+
+/* Three flat feature groups, matching the macOS Sound panel hierarchy. */
+.airpods-sound-menu .airpods-sound-section-heading-row {
+    min-height: 28px;
+    padding: 4px 10px 1px 10px;
+}
+.airpods-sound-menu .airpods-sound-section-heading {
+    color: rgba(255, 255, 255, 0.92) !important;
+    font-size: 1.02em;
+    font-weight: 700;
+}
+.airpods-sound-menu .airpods-feature-option-item {
+    min-height: 35px;
+    padding: 1px 10px;
+    spacing: 11px;
+    background-color: transparent;
+    border: 0;
+    border-radius: 8px;
+}
+.airpods-sound-menu .airpods-feature-option-item:hover,
+.airpods-sound-menu .airpods-feature-option-item:focus {
+    background-color: rgba(255, 255, 255, 0.10);
+}
+.airpods-sound-menu .airpods-feature-check-icon {
+    icon-size: 15px;
+    min-width: 17px;
+    color: #ffffff;
+}
+.airpods-sound-menu .airpods-feature-option-icon {
+    icon-size: 17px;
+    min-width: 20px;
+    color: rgba(255, 255, 255, 0.70);
+}
+.airpods-sound-menu .airpods-feature-option-label {
+    color: #ffffff;
+    font-size: 1em;
+}
+.airpods-sound-menu .airpods-feature-option-disabled {
+    opacity: 0.43;
+    background-color: transparent;
+}
+.airpods-sound-menu .airpods-feature-option-disabled:hover,
+.airpods-sound-menu .airpods-feature-option-disabled:focus {
+    background-color: transparent;
+}
+
+/* Footer: only the two settings actions from the reference remain. */
+.airpods-sound-menu .popup-menu-item {
+    min-height: 39px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+/* AIRPODS-REFERENCE-LAYOUT-END */
+
+
+/* AIRPODS-COMPACT-SPACING-START */
+/* Bring the menu closer to macOS Sound proportions without removing any rows. */
+.airpods-sound-menu .popup-menu-content {
+    padding: 5px 7px !important;
+}
+
+.airpods-sound-menu .airpods-sound-title-row {
+    min-height: 27px !important;
+    padding: 0 8px 1px 8px !important;
+    spacing: 6px !important;
+}
+
+.airpods-sound-menu .airpods-sound-slider-row {
+    min-height: 29px !important;
+    padding: 0 8px !important;
+    spacing: 8px !important;
+}
+
+.airpods-sound-menu .airpods-sound-slider {
+    min-height: 18px !important;
+}
+
+.airpods-sound-menu .airpods-output-current-item {
+    min-height: 34px !important;
+    padding: 0 8px !important;
+    spacing: 8px !important;
+}
+
+.airpods-sound-menu .airpods-output-device-item {
+    min-height: 46px !important;
+    padding: 1px 8px !important;
+    spacing: 8px !important;
+}
+
+.airpods-sound-menu .airpods-output-text-box {
+    spacing: 1px !important;
+}
+
+.airpods-sound-menu .airpods-output-battery-box {
+    spacing: 3px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.airpods-sound-menu .airpods-output-battery-icon {
+    icon-size: 12px !important;
+}
+
+.airpods-sound-menu .airpods-output-battery-label {
+    font-size: 0.82em !important;
+}
+
+.airpods-sound-menu .airpods-sound-section-heading-row {
+    min-height: 22px !important;
+    padding: 1px 8px 0 8px !important;
+}
+
+.airpods-sound-menu .airpods-feature-option-item {
+    min-height: 28px !important;
+    padding: 0 8px !important;
+    spacing: 8px !important;
+}
+
+.airpods-sound-menu .airpods-feature-check-icon {
+    icon-size: 14px !important;
+    min-width: 16px !important;
+}
+
+.airpods-sound-menu .airpods-feature-option-icon {
+    icon-size: 16px !important;
+    min-width: 18px !important;
+}
+
+.airpods-sound-menu .airpods-feature-option-label {
+    font-size: 0.96em !important;
+}
+
+.airpods-sound-menu .airpods-sound-divider-item {
+    min-height: 10px !important;
+    height: 10px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.airpods-sound-menu .airpods-sound-divider-line {
+    margin-left: 8px !important;
+    margin-right: 8px !important;
+}
+
+.airpods-sound-menu .popup-menu-item {
+    min-height: 31px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+}
+/* AIRPODS-COMPACT-SPACING-END */
+
+
+/* AIRPODS-MODE-INDENT-CHECKMARKS-START */
+/* Indented option list like macOS: check column, then glyph, then label. */
+.airpods-sound-menu .airpods-feature-option-item {
+    padding-left: 34px !important;
+    padding-right: 10px !important;
+    spacing: 12px !important;
+    min-height: 34px !important;
+}
+
+/* Keep the checkmark column allocated even when an option is not selected. */
+.airpods-sound-menu .airpods-feature-check-icon {
+    min-width: 18px !important;
+    width: 18px !important;
+    icon-size: 15px !important;
+    color: #ffffff !important;
+}
+
+/* Add the deeper indent between the checkmark and the mode glyph. */
+.airpods-sound-menu .airpods-feature-option-icon {
+    min-width: 20px !important;
+    width: 20px !important;
+    icon-size: 17px !important;
+    margin-left: 14px !important;
+}
+
+.airpods-sound-menu .airpods-feature-option-label {
+    margin-left: 8px !important;
+    color: #ffffff !important;
+}
+/* AIRPODS-MODE-INDENT-CHECKMARKS-END */
+
+/* AIRPODS-MODE-REFINED-SPACING-START */
+/* Slight indent and compact rows, keeping a fixed checkmark gutter. */
+.airpods-sound-menu .airpods-feature-option-item {
+    min-height: 27px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 12px !important;
+    padding-right: 8px !important;
+    spacing: 6px !important;
+}
+
+.airpods-sound-menu .airpods-feature-check-icon {
+    min-width: 14px !important;
+    width: 14px !important;
+    icon-size: 13px !important;
+    margin: 0 !important;
+}
+
+.airpods-sound-menu .airpods-feature-option-icon {
+    min-width: 16px !important;
+    width: 16px !important;
+    icon-size: 15px !important;
+    margin-left: 2px !important;
+    margin-right: 0 !important;
+}
+
+.airpods-sound-menu .airpods-feature-option-label {
+    margin: 0 !important;
+    font-size: 0.94em !important;
+    color: #ffffff !important;
+}
+
+.airpods-sound-menu .airpods-sound-section-heading-row {
+    min-height: 24px !important;
+    padding-top: 2px !important;
+    padding-bottom: 0 !important;
+}
+
+.airpods-sound-menu .airpods-sound-divider-item {
+    min-height: 7px !important;
+    height: 7px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+/* AIRPODS-MODE-REFINED-SPACING-END */
+
+
+/* AIRPODS-ACTIVE-OUTPUT-VISUALS-START */
+/* The blue circular highlight follows the active output: built-in speakers or AirPods. */
+.airpods-sound-menu .airpods-output-icon-badge {
+    width: 33px;
+    height: 33px;
+    border-radius: 999px;
+    background-color: transparent;
+    transition-duration: 160ms;
+}
+.airpods-sound-menu .airpods-output-icon-badge-selected {
+    background-color: #1684f8 !important;
+}
+.airpods-sound-menu .airpods-output-icon-badge-unselected {
+    background-color: transparent !important;
+}
+.airpods-sound-menu .airpods-output-device-icon {
+    icon-size: 21px;
+    color: rgba(255, 255, 255, 0.62);
+}
+.airpods-sound-menu .airpods-output-device-icon-selected {
+    color: #ffffff !important;
+}
+.airpods-sound-menu .airpods-output-device-icon-unselected {
+    color: rgba(255, 255, 255, 0.58) !important;
+}
+.airpods-sound-menu .airpods-output-airpods-icon {
+    icon-size: 22px;
+}
+/* AIRPODS-ACTIVE-OUTPUT-VISUALS-END */

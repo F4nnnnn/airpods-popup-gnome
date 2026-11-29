@@ -1,0 +1,13 @@
+# Generated GNOME schema
+/schemas/gschemas.compiled
+
+# Backup files
+*.backup-*
+*.before-*
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Editor and OS files
+.DS_Store
