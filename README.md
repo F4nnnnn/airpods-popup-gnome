@@ -1,98 +1,150 @@
 # AirPods Popup
 
-A GNOME Shell 50 extension that adds a macOS-inspired Bluetooth earbuds indicator and Sound menu to the top panel, plus an animated connection popup.
+A GNOME Shell extension that brings a macOS-inspired AirPods experience to the GNOME top panel: a compact AirPods indicator, Bluetooth battery status, a Sound menu, and an animated connection popup with a bundled Liquid Glass renderer.
 
-## Features in 0.1.9
+<p align="center">
+  <a href="https://extensions.gnome.org/extension/12057/airpods-popup/">Install from GNOME Extensions</a>
+  ·
+  <a href="https://github.com/F4nnnnn/airpods-popup-gnome">Source code</a>
+</p>
 
-- Uses the AirPods Pro icon image supplied by the user (white-tinted while preserving its exact transparent silhouette) in the panel, Sound menu and connection popup. The panel icon is standalone: no connected-state capsule, background, border, or pill is drawn behind it.
-- A live BlueZ battery percentage beside the panel glyph and in the Sound menu when the device reports a battery value.
-- A macOS-inspired **Sound** menu with output-volume and microphone-volume sliders backed by PipeWire/WirePlumber `wpctl`.
-- Lists the current default audio output and the configured AirPods device. Selecting the AirPods row attempts to set its PipeWire sink as the default output when the matching sink is available.
-- Connect and disconnect actions through BlueZ `org.bluez.Device1`.
-- Shortcuts to the extension preferences and GNOME Sound Settings.
-- A floating connection/disconnection popup with a smooth fade, slide and scale animation.
-- Preferences for Bluetooth MAC address, display name, automatic popup and battery visibility.
-- Shader-based Liquid Glass popup renderer bundled locally. It does not install or modify the user's main Liquid Glass extension, Dhruva Dock, or Dynamic Music Pill.
+## Features
 
-## Sound menu and device capability
+- **Top-panel AirPods indicator** – a compact, standalone AirPods icon with no connected-state capsule or background.
+- **Bluetooth battery status** – displays the battery percentage reported by BlueZ when the connected device exposes it.
+- **macOS-inspired Sound menu** – provides output-volume and microphone-volume controls through PipeWire/WirePlumber when the required audio nodes are available.
+- **Audio output selection** – shows the current default output and can select the configured AirPods sink when a matching PipeWire sink is detected.
+- **Bluetooth controls** – connect or disconnect the configured device through BlueZ.
+- **Connection popup** – displays an animated connect/disconnect popup with fade, slide, and scale transitions.
+- **Liquid Glass rendering** – uses the renderer and shaders bundled with this extension. It does not install or modify other desktop extensions.
+- **Preferences** – configure the Bluetooth device address, display name, automatic popup behavior, and battery visibility.
+- **GNOME integration** – includes shortcuts to this extension's preferences and GNOME Sound Settings.
 
-The Sound menu includes controls that can be supported generically on Linux: system output volume, default input volume, output selection (when WirePlumber exposes a matching sink), Bluetooth connection state, and the battery value advertised by BlueZ.
+## Compatibility and requirements
 
-The tested earbuds expose one combined `org.bluez.Device1.BatteryPercentage` value. The extension displays that single reported percentage; it does not invent separate left, right, or charging-case battery levels. The device does not expose Apple-specific Listening Mode, Spatial Audio, or Conversation Awareness controls, so those controls are intentionally not displayed as fake or non-functional options.
+| Component | Requirement |
+| --- | --- |
+| Desktop | GNOME Shell 50 |
+| Bluetooth | BlueZ and an AirPods/earbuds device paired with the desktop |
+| Audio controls | PipeWire/WirePlumber and `wpctl` (optional; required for the volume controls) |
 
-The output and microphone sliders use `wpctl` if it is available. If `wpctl` is unavailable or a PipeWire node cannot be read, the corresponding slider is hidden while Bluetooth status and connection controls remain available.
+The extension communicates with BlueZ over the system D-Bus. No separate AirPods daemon or companion service is required.
 
-## Glass rendering
-
-The floating popup uses the bundled `BackdropGlass` renderer and upstream Liquid Glass fragment shaders adapted from the user's local extension source. The renderer uses a popup-local canvas with a transparent shadow margin rather than spanning the monitor. It uses private AirPods-prefixed GObject types, an extension-local stage-paint tracker and shader-source cache, and excludes other Liquid Glass backdrop actors from its relay clones. It does not install the Liquid Glass diagnostics API, change Clutter prototypes, modify global shell state, or clear another extension's shader cache. The popup contents are painted above the glass surface. The glass actor is hidden and frame syncing stops when the popup closes.
-
-Third-party attribution and license details are in `THIRD_PARTY_NOTICES.md` and `third-party/liquid-glass-LICENSE.txt`.
-
-## Battery support
-
-The extension reads `org.bluez.Device1.BatteryPercentage`. Some earbuds expose one combined percentage; others may expose no battery information. This version shows one reported value and does not fabricate separate left/right/case levels.
-
-The default Bluetooth address for the tested device is `AA:C9:43:F0:19:54`.
+> **Compatibility note:** The published metadata currently targets GNOME Shell 50. Do not force-install it on another GNOME Shell version unless that version is explicitly added to the supported versions and tested.
 
 ## Installation
 
-Extract the ZIP, open a terminal in the extracted `AirPods-Popup-v0.1.9` directory, and run:
+### 1. Install from GNOME Extensions (recommended)
+
+1. Open the [AirPods Popup page on GNOME Extensions](https://extensions.gnome.org/extension/12057/airpods-popup/).
+2. Turn on the installation switch and confirm the prompt.
+3. Open the GNOME **Extensions** app to check that **AirPods Popup** is enabled.
+
+The GNOME Extensions website may require the GNOME Shell browser integration to be installed and enabled in your browser. You can also find and install the extension using a compatible GNOME extension manager.
+
+### 2. Install from an extension ZIP
+
+Download the extension bundle ZIP from the GNOME Extensions page, then run:
+
+```bash
+gnome-extensions install --force "$HOME/Downloads/airpods-popup@satria.local.shell-extension.zip"
+gnome-extensions enable airpods-popup@satria.local
+```
+
+Replace the ZIP path if you saved it in a different directory. If GNOME does not load the extension immediately, log out and sign in again, then enable it from the Extensions app or with the command above.
+
+### 3. Install from the source archive
+
+1. Download the source archive using **Code → Download ZIP** on the [GitHub repository](https://github.com/F4nnnnn/airpods-popup-gnome).
+2. Extract the archive.
+3. Open a terminal in the extracted project directory and run:
 
 ```bash
 bash install.sh
 ```
 
-Open preferences:
+The installer copies the extension into your per-user GNOME extensions directory, compiles its GSettings schema, and enables it when `gnome-extensions` is available. It requires `glib-compile-schemas` (provided by GLib; on Arch Linux, install the `glib2` package if it is missing).
+
+## First-time setup
+
+1. Pair your AirPods with the computer through **Settings → Bluetooth**.
+2. Open the extension preferences:
+
+   ```bash
+   gnome-extensions prefs airpods-popup@satria.local
+   ```
+
+3. Set the Bluetooth device address and display name to match your paired device.
+4. Connect the AirPods and check the panel indicator and Sound menu.
+
+## Settings and useful commands
 
 ```bash
+# Check extension status
+gnome-extensions info airpods-popup@satria.local
+
+# Open preferences
 gnome-extensions prefs airpods-popup@satria.local
+
+# Disable the extension
+gnome-extensions disable airpods-popup@satria.local
+
+# Enable the extension
+gnome-extensions enable airpods-popup@satria.local
+
+# Uninstall the extension
+gnome-extensions uninstall airpods-popup@satria.local
 ```
 
-## Notes
+## Notes and limitations
 
-- Target: GNOME Shell 50.
-- Bluetooth service: BlueZ (`org.bluez`) on the system D-Bus.
-- Sound controls: optional `wpctl` from WirePlumber.
-- AirPods Popup's own extension code is GPL-3.0. Bundled Liquid Glass renderer files and shaders retain their upstream MIT license and attribution.
+- Battery information comes from BlueZ's `org.bluez.Device1.BatteryPercentage` property. The extension shows the value the device reports; it does not generate separate left-earbud, right-earbud, or case percentages when those values are not exposed.
+- Output and microphone volume controls depend on `wpctl` and the corresponding PipeWire/WirePlumber nodes. If they are unavailable, the affected controls may be hidden; Bluetooth status and connection controls can still work.
+- Selecting the AirPods audio output depends on WirePlumber exposing a matching PipeWire sink.
+- AirPods-specific Apple features such as Listening Mode, Spatial Audio, and Conversation Awareness are not presented as controls because this extension does not implement those features.
 
-## 0.1.9 changes
+## Troubleshooting
 
-- Replaced the previously hand-drawn AirPods glyph with the exact user-provided Icons8 AirPods Pro PNG silhouette, recolored white for visibility on GNOME’s dark panel.
-- Reused the same icon asset in the panel indicator, selected audio-output badge and connection popup.
-- Reduced the panel glyph to 18 px and removed the connected-state capsule completely. The battery indicator remains separate beside the glyph.
+**The extension does not appear or will not enable**
 
-## 0.1.7 changes
+- Check the running GNOME version with `gnome-shell --version`.
+- Confirm that the extension is installed and inspect its status with:
 
-- Replaced the old generic earbud drawing with a separated two-earbud glyph closer to the macOS menu-bar symbol.
-- Expanded the connected-state capsule and preserved the live panel battery percentage.
-- Replaced the minimal status popup menu with a scoped macOS-inspired Sound menu.
-- Added functional output-volume and microphone-volume sliders through `wpctl` when available.
-- Added current-output identification and an action to select the AirPods PipeWire sink when detected.
-- Added BlueZ Connect/Disconnect controls and shortcuts to GNOME Sound Settings and extension preferences.
-- Kept battery reporting honest: only one BlueZ aggregate percentage is shown for the tested earbuds.
-- All new CSS rules are scoped to the AirPods menu and panel classes. The renderer, shader modules, stage hooks, and GObject classes from 0.1.6 are retained without changes.
+  ```bash
+  gnome-extensions info airpods-popup@satria.local
+  ```
 
-## 0.1.6 changes
+- After installing manually, log out and sign in again if the extension is not detected by the current GNOME session.
 
-- Added a dedicated two-earbud AirPods-style symbol, rounded panel pill, battery icon and percentage.
+**The battery percentage is missing**
 
-## 0.1.5 changes
+- Confirm that the AirPods are paired and connected.
+- Some Bluetooth devices do not expose a battery percentage through BlueZ. In that case, there is no battery value for the extension to display.
 
-- Added a transparent canvas around the rounded glass body so the shader drop shadow is not clipped by the glass actor's rectangular allocation.
+**The volume sliders or AirPods output option are missing**
 
-## 0.1.4 changes
+- Check that PipeWire/WirePlumber is running and that `wpctl` is installed.
+- Verify that the AirPods sink is visible in the system audio devices.
 
-- Cropped the BackdropGlass actor to a popup-local canvas and added unique AirPods-prefixed GType names to avoid collisions with the original Liquid Glass extension.
-- Removed use of shared diagnostics APIs and shader-cache cleanup that could affect another extension.
+When reporting a problem, include your distribution, `gnome-shell --version`, extension version, and relevant GNOME Shell error messages. Do not include private Bluetooth addresses in public bug reports.
 
-## 0.1.3 changes
+## Packaging for testing
 
-- Replaced the rounded-blur helper with the shader-based `BackdropGlass` renderer adapted from the local Liquid Glass extension.
+From the project directory, create a GNOME Shell extension bundle with:
 
-## 0.1.9 changes
+```bash
+mkdir -p "$HOME/Downloads"
+gnome-extensions pack --force --out-dir="$HOME/Downloads" .
+```
 
-- Removed the connected-state capsule around the panel icon completely: no pill background, border, shadow, or rounded container is drawn.
-- Reduced the user-provided AirPods Pro glyph to 18 px for a more restrained GNOME top-panel size.
-- Tightened spacing and reduced the battery indicator size while preserving the battery percentage display.
-- Kept the Sound menu, Bluetooth integration, Liquid Glass popup renderer, and other extension integrations unchanged.
+The resulting `.shell-extension.zip` can be installed with the ZIP instructions above or uploaded through the GNOME Extensions developer interface.
 
+## License and attribution
+
+The AirPods Popup extension code is licensed under **GPL-3.0**. Bundled Liquid Glass renderer components and shaders retain their upstream **MIT** license and attribution. See [`LICENSE`](LICENSE), [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md), and [`third-party/liquid-glass-LICENSE.txt`](third-party/liquid-glass-LICENSE.txt) for details.
+
+## Links
+
+- [Install AirPods Popup](https://extensions.gnome.org/extension/12057/airpods-popup/)
+- [GitHub repository](https://github.com/F4nnnnn/airpods-popup-gnome)
+- [Report a bug](https://github.com/F4nnnnn/airpods-popup-gnome/issues)

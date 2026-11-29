@@ -1,10 +1,11 @@
 {
-  "uuid": "airpods-popup@satria.local",
-  "name": "AirPods Popup",
-  "description": "A macOS-inspired Bluetooth earbuds indicator and Sound menu with a compact standalone AirPods icon, live battery indicator, PipeWire controls and isolated Liquid Glass popup.",
-  "shell-version": [
-    "50"
-  ],
-  "settings-schema": "org.gnome.shell.extensions.airpods-popup",
-  "version-name": "0.1.27"
+    "uuid": "airpods-popup@satria.local",
+    "name": "AirPods Popup",
+    "description": "A macOS-inspired Bluetooth earbuds indicator and Sound menu with a compact standalone AirPods icon, live battery indicator, PipeWire controls and isolated Liquid Glass popup.",
+    "shell-version": [
+        "50"
+    ],
+    "settings-schema": "org.gnome.shell.extensions.airpods-popup",
+    "version-name": "0.1.27",
+    "url": "https://github.com/F4nnnnn/airpods-popup-gnome"
 }
